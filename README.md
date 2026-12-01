@@ -27,6 +27,13 @@
 第八關綜合找錯字。題型有看注音選國字、看國字選注音、配對、找錯字，答案用大字楷書顯示。
 老師投影 [`fox-tiger/host.html`](fox-tiger/host.html)，說明見 [`fox-tiger/README.md`](fox-tiger/README.md)。
 
+## 第九課〈空城計〉字音字形搶答
+
+[`empty-city/`](empty-city/) 是六上第九課的字音字形教材：抄寫簡報＋搶答遊戲，做法同第八課。
+37 題、十一關：第一到第十關對照課本「字音字形」的 ①～⑩（旗期欺棋、幟識織、崗綱剛、崗、姓性、倘淌徜躺趟、
+僮撞憧幢、撤撒、諸緒、丞承），第十一關綜合找錯字。內容來源是 [`empty-city/lesson.json`](empty-city/lesson.json)，
+說明見 [`empty-city/README.md`](empty-city/README.md)。
+
 ## 課次注意事項
 
 - 六上（第十一冊）12 課。**115 學年度第十二課由〈祕密花園〉換成〈橘子〉**，其餘與 114 學年度相同。

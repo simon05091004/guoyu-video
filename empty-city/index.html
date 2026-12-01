@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="第九課〈空城計〉字音字形搶答遊戲（中英雙語）：平板掃 QR code 就能玩。">
+<meta name="theme-color" content="#F4EEE2">
+<title>空城計 字音字形 · Sounds &amp; Shapes Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{
+  --bg:#F4EEE2; --surface:#FFFCF6; --sunk:#ECE3D3;
+  --line:#DCCDB4; --line-soft:#E7DCC8;
+  --ink:#231A12; --ink2:#66574A; --ink3:#958574;
+  --brand:#A8441A; --brand-ink:#FFF7EE;
+  --kai:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Kaiti TC","STKaiti","Noto Serif TC",serif;
+  --a:#D64B45; --b:#2F7CA8; --c:#C98217; --d:#3F9169;
+  --good:#2E7D4F; --good-bg:#E4F2E7; --good-line:#BFDECB;
+  --bad:#C0392B;  --bad-bg:#FBE9E6;  --bad-line:#EFCCC5;
+  --shadow:0 1px 2px rgba(42,29,18,.07), 0 6px 18px rgba(42,29,18,.07);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#16110D; --surface:#211913; --sunk:#1B140F;
+  --line:#3A2B20; --line-soft:#2B2018;
+  --ink:#F2E8DB; --ink2:#B8A795; --ink3:#8B7B6B;
+  --brand:#F0A066; --brand-ink:#2A170A;
+  --a:#E4675F; --b:#5AA3CC; --c:#D9A33F; --d:#5CB588;
+  --good:#7ED3A0; --good-bg:#16291D; --good-line:#2A4633;
+  --bad:#F08C7E;  --bad-bg:#2C1714;  --bad-line:#4B2A24;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+}}
+:root[data-theme="dark"]{
+  --bg:#16110D; --surface:#211913; --sunk:#1B140F;
+  --line:#3A2B20; --line-soft:#2B2018;
+  --ink:#F2E8DB; --ink2:#B8A795; --ink3:#8B7B6B;
+  --brand:#F0A066; --brand-ink:#2A170A;
+  --a:#E4675F; --b:#5AA3CC; --c:#D9A33F; --d:#5CB588;
+  --good:#7ED3A0; --good-bg:#16291D; --good-line:#2A4633;
+  --bad:#F08C7E;  --bad-bg:#2C1714;  --bad-line:#4B2A24;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{height:100%}
+body{
+  margin:0; min-height:100%; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%; touch-action:manipulation;
+}
+.serif{font-family:"Noto Serif TC",Georgia,serif}
+.kai{font-family:var(--kai)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+.screen{display:none}
+.screen.on{display:block}
+.en{color:var(--ink2);font-size:.86em;line-height:1.45;font-weight:400}
+.ba{color:var(--brand);font-size:.84em;font-weight:500}
+.hide{display:none !important}
+
+/* ---------- shared bits ---------- */
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--shadow)}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  background:var(--sunk);border:1px solid var(--line-soft);font-size:13px;font-weight:500;color:var(--ink2)
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:56px;padding:14px 26px;border-radius:14px;font-weight:700;font-size:17px;
+  background:var(--brand);color:var(--brand-ink);box-shadow:var(--shadow);
+  transition:transform .08s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn.wide{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.center{text-align:center}
+
+/* ---------- home ---------- */
+.hero{padding:34px 0 8px;text-align:center}
+.boba{font-size:54px;line-height:1;margin-bottom:10px}
+h1{margin:0;font-family:var(--kai);font-weight:700;font-size:clamp(30px,7.5vw,44px);line-height:1.15}
+h1 .sub{display:block;font-family:inherit;font-size:.5em;font-weight:700;color:var(--ink2);margin-top:8px;letter-spacing:.01em}
+.lesson{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:14px}
+.block{margin-top:22px;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--line-soft);box-shadow:var(--shadow)}
+.block h2{margin:0 0 4px;font-size:17px;font-weight:700}
+.block h2 .en{display:block}
+label.fld{display:block;margin-top:14px}
+label.fld span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input[type=text]{
+  width:100%;min-height:56px;padding:12px 16px;font:inherit;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--sunk);color:var(--ink)
+}
+.avatars{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.av{width:52px;height:52px;border-radius:14px;font-size:26px;display:grid;place-items:center;
+  background:var(--sunk);border:2px solid transparent}
+.av[aria-pressed=true]{border-color:var(--brand);background:var(--surface)}
+.rounds{display:grid;gap:10px;margin-top:12px}
+.rd{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;
+  border-radius:14px;background:var(--sunk);border:1.5px solid var(--line-soft);
+}
+.rd:active{transform:translateY(1px)}
+.rd .no{
+  flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  font-weight:900;font-size:17px;background:var(--brand);color:var(--brand-ink)
+}
+.rd .tx{flex:1;min-width:0}
+.rd .tx b{display:block;font-size:16.5px}
+.rd .ct{flex:0 0 auto;font-size:13px;color:var(--ink3);font-weight:600}
+.rd.all{background:var(--brand);border-color:var(--brand)}
+.rd.all .tx b,.rd.all .ct{color:var(--brand-ink)}
+.rd.all .tx .en{color:var(--brand-ink);opacity:.8}
+.rd.all .no{background:rgba(255,255,255,.22);color:var(--brand-ink)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tg{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;
+  background:var(--sunk);border:1.5px solid var(--line-soft);font-size:14px;font-weight:600;min-height:44px
+}
+.tg[aria-pressed=true]{background:var(--surface);border-color:var(--brand);color:var(--brand)}
+.foot{margin-top:26px;font-size:13px;color:var(--ink3);text-align:center;line-height:1.7}
+.foot a{color:var(--brand)}
+
+/* ---------- play: top bar ---------- */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px}
+.barrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.barrow .who{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barrow .sp{flex:1}
+.score{font-variant-numeric:tabular-nums;font-weight:900;color:var(--brand);font-size:18px}
+.mini{
+  min-height:40px;padding:7px 12px;border-radius:999px;background:var(--sunk);
+  border:1.5px solid var(--line-soft);font-size:13.5px;font-weight:700;color:var(--ink2)
+}
+.mini[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+/* live room */
+.roomchip{display:flex;justify-content:center;margin:0 0 4px}
+.roomchip span{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;
+  background:var(--sunk);border:1px solid var(--line-soft);font-size:13.5px;font-weight:600;color:var(--ink2)}
+.roomchip b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:var(--brand)}
+#p-rank{font-variant-numeric:tabular-nums}
+@media (max-width:460px){ .barrow .who{display:none} }
+.track{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden;margin-top:9px}
+.track i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s ease}
+.timer{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tbar{flex:1;height:14px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--d);border-radius:99px}
+.tbar.warn i{background:var(--a)}
+.tnum{font-variant-numeric:tabular-nums;font-weight:900;font-size:17px;min-width:2.4em;text-align:right}
+.tbar.warn ~ .tnum{color:var(--a)}
+
+/* ---------- play: question ---------- */
+.qhead{margin:16px 0 14px;text-align:center}
+.qtag{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;letter-spacing:.06em;
+  color:var(--ink3);font-weight:600;text-transform:uppercase;margin-bottom:10px}
+.qzh{font-family:var(--kai);font-weight:700;font-size:clamp(21px,4.6vw,30px);line-height:1.35;margin:0}
+.qen{margin:8px 0 0;color:var(--ink2);font-size:clamp(14.5px,3vw,17px);line-height:1.45}
+.qba{margin:8px 0 0;color:var(--brand);font-size:14.5px;font-weight:500}
+body.en-first .qzh{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:clamp(15px,3vw,17.5px);color:var(--ink2);order:2}
+body.en-first .qen{font-family:"Noto Serif TC",Georgia,serif;font-weight:700;color:var(--ink);font-size:clamp(20px,4.4vw,28px);line-height:1.35;order:1;margin:0}
+body.en-first .qhead{display:flex;flex-direction:column}
+body.en-first .qtag{order:0;justify-content:center}
+body.en-first .qba{order:3}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles.two{grid-template-columns:1fr 1fr}
+@media (max-width:560px){ .tiles{grid-template-columns:1fr} }
+.tile{
+  display:flex;align-items:center;gap:14px;text-align:left;min-height:88px;padding:16px 18px;
+  border-radius:16px;color:#fff;font-weight:700;font-size:18px;line-height:1.35;
+  box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s ease,opacity .2s ease;
+}
+.tile:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile .sh{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;font-size:19px;
+  background:rgba(255,255,255,.22);border-radius:9px}
+.tile .tx{flex:1;min-width:0}
+.tile .en{color:rgba(255,255,255,.88);font-size:.8em;display:block;margin-top:3px}
+.tile.k0{background:var(--a)} .tile.k1{background:var(--b)}
+.tile.k2{background:var(--c)} .tile.k3{background:var(--d)}
+.tile[disabled]{cursor:default}
+.tiles.locked .tile{opacity:.4}
+.tiles.locked .tile.pick{opacity:1;outline:4px solid var(--ink);outline-offset:2px}
+.tiles.locked .tile.right{opacity:1}
+.tiles.locked .tile.right::after{content:"✓";margin-left:auto;font-size:26px}
+
+/* order + match */
+.steps{display:grid;gap:10px}
+.step{
+  display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;min-height:72px;
+  border-radius:14px;background:var(--surface);border:2px solid var(--line);font-weight:600;font-size:16.5px
+}
+.step .nu{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--sunk);color:var(--ink3);font-weight:900;font-size:15px}
+.step[aria-pressed=true]{border-color:var(--brand);background:var(--sunk)}
+.step[aria-pressed=true] .nu{background:var(--brand);color:var(--brand-ink)}
+.step.ok{border-color:var(--good);background:var(--good-bg)}
+.step.no{border-color:var(--bad);background:var(--bad-bg)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:start}
+.pairs .col{display:grid;gap:10px}
+.pairs h3{margin:0 0 2px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.pc{
+  display:flex;align-items:center;gap:10px;text-align:left;padding:13px 14px;min-height:68px;
+  border-radius:14px;background:var(--surface);border:2px solid var(--line);font-weight:600;font-size:16px
+}
+.pc .dot{flex:0 0 auto;width:14px;height:14px;border-radius:50%;background:var(--sunk);border:1px solid var(--line)}
+.pc[aria-pressed=true]{border-color:var(--brand)}
+.pc.p0 .dot{background:var(--a)} .pc.p1 .dot{background:var(--b)} .pc.p2 .dot{background:var(--c)} .pc.p3 .dot{background:var(--d)}
+.pc.p0,.pc.p1,.pc.p2,.pc.p3{border-style:dashed}
+.pc.ok{border-color:var(--good);background:var(--good-bg);border-style:solid}
+.pc.no{border-color:var(--bad);background:var(--bad-bg);border-style:solid}
+/* answer cards follow the same language order as the question stem */
+.tile .tx,.step .tx,.pc .tx{display:flex;flex-direction:column;min-width:0}
+.tile .tx .zh{font-size:18px;font-weight:700;color:#fff}
+.tile .tx .en{font-size:14.4px;font-weight:400;color:rgba(255,255,255,.88);margin-top:3px}
+body.en-first .tile .tx .zh{order:2;font-size:14.4px;font-weight:400;color:rgba(255,255,255,.88);margin-top:3px}
+body.en-first .tile .tx .en{order:1;font-size:18px;font-weight:700;color:#fff;margin-top:0}
+.step .tx .zh,.pc .tx .zh{font-weight:700}
+body.en-first .step .tx .zh,body.en-first .pc .tx .zh{order:2;font-weight:400;font-size:.86em;color:var(--ink2);margin-top:3px}
+body.en-first .step .tx .en,body.en-first .pc .tx .en{order:1;font-weight:700;font-size:1em;color:var(--ink)}
+
+/* 字音字形：答案是單一個字、注音或短詞時，用大字楷書，看得清楚筆畫 */
+.tiles.glyph .tile{justify-content:flex-start;min-height:96px}
+.tiles.glyph .tile .tx .zh,
+body.en-first .tiles.glyph .tile .tx .zh{
+  order:0;font-family:var(--kai);font-weight:700;font-size:clamp(34px,8vw,44px);
+  line-height:1.15;color:#fff;margin-top:0;letter-spacing:.04em}
+.tiles.glyph .tile .tx .zh.zy,
+body.en-first .tiles.glyph .tile .tx .zh.zy{font-size:clamp(28px,6.4vw,36px);letter-spacing:.08em}
+.tiles.glyph .tile .tx .zh.wd,
+body.en-first .tiles.glyph .tile .tx .zh.wd{font-size:clamp(28px,6.4vw,36px);letter-spacing:.12em}
+.pairs.glyph .col:last-child .pc .tx .zh,
+body.en-first .pairs.glyph .col:last-child .pc .tx .zh{
+  order:0;font-family:var(--kai);font-weight:700;font-size:34px;line-height:1.1;color:var(--ink);margin-top:0}
+.pairs.glyph .col:first-child .pc .tx .zh,
+body.en-first .pairs.glyph .col:first-child .pc .tx .zh{font-family:var(--kai);font-size:22px;letter-spacing:.06em}
+
+.helper{margin:14px 0 10px;font-size:14.5px;color:var(--ink2);text-align:center}
+.submit{margin-top:14px}
+
+/* ---------- feedback ---------- */
+.fb{margin-top:18px;padding:20px;border-radius:18px;border:2px solid;box-shadow:var(--shadow)}
+.fb.good{background:var(--good-bg);border-color:var(--good-line)}
+.fb.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.fbtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fbmark{font-size:34px;line-height:1}
+.fbver{font-family:"Noto Serif TC",Georgia,serif;font-weight:900;font-size:24px}
+.fb.good .fbver{color:var(--good)} .fb.bad .fbver{color:var(--bad)}
+.fbpts{margin-left:auto;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.fbans{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.fbans b{font-size:17px}
+.fbwhy{margin-top:10px;font-size:15.5px;line-height:1.6}
+.fbwhy .en{display:block;margin-top:4px}
+.srcref{margin-top:10px;font-size:13px;color:var(--ink3);font-weight:600}
+
+/* ---------- done ---------- */
+.big{font-family:"Noto Serif TC",Georgia,serif;font-weight:900;font-size:clamp(44px,13vw,74px);line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:18px}
+.stat{padding:14px;border-radius:14px;background:var(--sunk);text-align:center}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--ink2)}
+.rbars{display:grid;gap:9px;margin-top:8px}
+.rb{display:flex;align-items:center;gap:10px;font-size:14px}
+.rb .nm{flex:0 0 40%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rb .ln{flex:1;height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.rb .ln i{display:block;height:100%;background:var(--d);border-radius:99px}
+.rb .vl{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--ink2);font-weight:600}
+.review{display:grid;gap:10px;margin-top:8px}
+.rv{padding:14px;border-radius:14px;background:var(--sunk);border-left:4px solid var(--bad)}
+.rv.ok{border-left-color:var(--good)}
+.rv .q{font-weight:700;font-size:15.5px}
+.rv .q .en{display:block;font-weight:400;margin-top:2px}
+.rv .aa{margin-top:6px;font-size:14.5px}
+.rv .aa .yours{color:var(--bad)}
+.rv .aa .right{color:var(--good);font-weight:700}
+.lb{display:grid;gap:8px;margin-top:8px}
+.lbi{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:var(--sunk);font-size:15px}
+.lbi .rk{width:26px;font-weight:900;color:var(--ink3);font-variant-numeric:tabular-nums}
+.lbi .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lbi .sc{font-weight:900;font-variant-numeric:tabular-nums}
+.lbi.me{background:var(--surface);border:1.5px solid var(--brand)}
+@media print{ .bar,.btn,.tg{display:none !important} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===================== HOME ===================== -->
+<section class="screen on" id="s-home">
+  <div class="hero">
+    <div class="boba" aria-hidden="true">🏯🎵</div>
+    <div class="lesson">第九課 · Lesson 9 · 空城計</div>
+    <h1>字音字形大挑戰<span class="sub">Sounds &amp; Shapes Quiz</span></h1>
+  </div>
+  <p class="roomchip hide" id="roomchip"></p>
+
+  <div class="block">
+    <h2>你是誰？<span class="en">Who's playing?</span></h2>
+    <label class="fld">
+      <span>暱稱 Nickname <span class="en" style="font-weight:400">（可以用綽號 · any nickname is fine）</span></span>
+      <input type="text" id="nick" maxlength="14" autocomplete="off" placeholder="例 e.g. 阿明 / Rina" enterkeyhint="done">
+    </label>
+    <div class="fld"><span style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">選一個頭像 Pick an avatar</span>
+      <div class="avatars" id="avatars" role="group" aria-label="頭像 Avatar"></div>
+    </div>
+    <div class="toggles">
+      <button class="tg" id="tg-lang" aria-pressed="false">🔤 <span>英語在前 English first</span></button>
+      <button class="tg" id="tg-ba" aria-pressed="true">💬 <span>母語提示 First-language hint</span></button>
+      <button class="tg" id="tg-snd" aria-pressed="true">🔊 <span>音效 Sound</span></button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>選一關開始 <span class="en">Pick a round</span></h2>
+    <div class="rounds" id="rounds"></div>
+  </div>
+
+  <p class="foot">
+    十組字對照課本「字音字形」的 ①～⑩，最後一關是綜合挑戰。<br>
+    <span class="en">Rounds 1–10 follow the ten groups in the textbook; round 11 mixes them all.</span><br>
+    每題答對得分，答得越快分數越高，連續答對還有連勝加分。<br>
+    <span class="en">Faster correct answers score more. Answer streaks earn a bonus.</span><br>
+    <a href="host.html">👩‍🏫 老師投影頁（QR code）Teacher screen</a>
+  </p>
+</section>
+
+<!-- ===================== PLAY ===================== -->
+<section class="screen" id="s-play">
+  <div class="bar">
+    <div class="barrow">
+      <span class="who" id="p-who">🏯 玩家</span>
+      <span class="sp"></span>
+      <button class="mini" id="mini-lang" aria-pressed="false" title="英語在前 English first">中／EN</button>
+      <button class="mini" id="mini-snd" aria-pressed="true" title="音效 Sound">🔊</button>
+      <span class="pill hide" id="p-rank"></span>
+      <span class="pill" id="p-count">1 / 37</span>
+      <span class="score" id="p-score">0</span>
+    </div>
+    <div class="track"><i id="p-track" style="width:0%"></i></div>
+    <div class="timer" id="p-timerwrap">
+      <div class="tbar" id="p-tbar"><i style="width:100%"></i></div>
+      <div class="tnum" id="p-tnum">20</div>
+    </div>
+  </div>
+
+  <div class="qhead">
+    <div class="qtag" id="q-tag"></div>
+    <p class="qzh" id="q-zh"></p>
+    <p class="qen" id="q-en"></p>
+    <p class="qba hide" id="q-ba"></p>
+  </div>
+
+  <div id="q-body"></div>
+  <div id="q-fb"></div>
+  <div class="submit hide" id="q-next"><button class="btn wide" id="btn-next">下一題 Next →</button></div>
+</section>
+
+<!-- ===================== DONE ===================== -->
+<section class="screen" id="s-done">
+  <div class="hero">
+    <div class="boba" id="d-emoji" aria-hidden="true">🎉</div>
+    <div class="lesson" id="d-round"></div>
+    <div class="big" id="d-score">0</div>
+    <h1 style="font-size:clamp(20px,5vw,28px);margin-top:8px" id="d-rank"></h1>
+  </div>
+
+  <div class="stats" id="d-stats"></div>
+
+  <div class="block">
+    <h2>每一關表現 <span class="en">How each round went</span></h2>
+    <div class="rbars" id="d-rbars"></div>
+  </div>
+
+  <div class="block">
+    <h2>複習：題目與答案 <span class="en">Review: questions and answers</span></h2>
+    <div class="review" id="d-review"></div>
+  </div>
+
+  <div class="block hide" id="d-liveblock">
+    <h2>全班即時排行榜 <span class="en">Live class leaderboard</span></h2>
+    <div class="lb" id="d-live"></div>
+  </div>
+
+  <div class="block">
+    <h2>這台平板的排行榜 <span class="en">Best scores on this tablet</span></h2>
+    <div class="lb" id="d-lb"></div>
+  </div>
+
+  <div class="row" style="margin-top:20px">
+    <button class="btn" id="btn-again">🔁 再玩一次 Play again</button>
+    <button class="btn ghost" id="btn-home">🏠 換一關 Pick another round</button>
+  </div>
+</section>
+
+</div>
+<script src="firebase-config.js"></script>
+<script src="sync.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   第九課〈空城計〉字音字形搶答 · Lesson 9 sounds & shapes quiz
+   題目出自課本「字音字形」的各組字；src 欄位標出是哪一組，方便老師對照課本。
+   這個檔案由 zi-yin-zi-xing skill 的 build_game.py 產生；改題目可以直接改下面的課程內容區塊。
+   ============================================================ */
+
+/* ===== 課程內容開始 · LESSON CONTENT START =====
+   換一課時，只要改到「LESSON CONTENT END」為止的這一段：
+   ROUNDS（關卡）、QS（題庫）、AVATARS（頭像）、GRADES（等級稱號）、TIME（作答秒數）。
+   下面的遊戲引擎、QR 產生器與即時排行榜都不必動。
+
+   字音字形題的寫法：
+   - 選項可以只寫字串，例如 o:['寓','遇','喻','預']（第一個是答案，畫面上會打散）。
+   - big:'zi' 選項是單一個字，用大字楷書顯示；big:'zy' 選項是注音；big:'wd' 選項是詞語。
+   - 題幹裡用注音代替要寫的字，例如「ㄩˋ言」；考讀音就寫「恐嚇」的「嚇」。
+   - 改了關卡名稱或題數，記得也改 host.html 裡的 ROUNDS。 */
+var ROUNDS = [
+  { id: 1, zh: '旗・期・欺・棋', en: 'Flag, date, bully or chess?', emoji: '🚩' },
+  { id: 2, zh: '幟・識・織', en: 'Banner, know or weave?', emoji: '🧶' },
+  { id: 3, zh: '崗・綱・剛', en: 'Post, outline or just now?', emoji: '💂' },
+  { id: 4, zh: '崗', en: 'Guard post or hill?', emoji: '⛰️' },
+  { id: 5, zh: '姓・性', en: 'Surname or nature?', emoji: '👪' },
+  { id: 6, zh: '倘・淌・徜・躺・趟', en: 'If, flow, stroll, lie or trip?', emoji: '🛌' },
+  { id: 7, zh: '僮・撞・憧・幢', en: 'Page boy, bump, long for or flicker?', emoji: '💥' },
+  { id: 8, zh: '撤・撒', en: 'Retreat or scatter?', emoji: '🔙' },
+  { id: 9, zh: '諸・緒', en: 'All or thread?', emoji: '🧵' },
+  { id: 10, zh: '丞・承', en: 'Minister or accept?', emoji: '📜' },
+  { id: 11, zh: '綜合挑戰', en: 'Mixed challenge', emoji: '🏯' }
+];
+
+var QS = [
+/* ---------- 第一關 ① 旗・期・欺・棋 ---------- */
+{ r:1, t:'match', big:'zi', src:'① 旗・期・欺・棋 · 字形',
+  zh:'這四個字右邊都是「其」。把詞語和正確的字配成一對。',
+  en:'All four have 其 on the right. Match each word to the right character.',
+  pr:[[['錦＿','a silk banner'],'旗'],[['日＿','a date'],'期'],[['＿負','to bully'],'欺'],[['下＿','to play chess'],'棋']],
+  why:['旗是方部（旗子）；期是月部，和時間有關；欺是欠部（欺負、欺騙）；棋子古時候用木頭做，所以棋是木部。',
+       '旗 is a flag; 期 has the moon radical 月 and is about time; 欺 means to bully or cheat; 棋 has the tree radical 木 because chess pieces were once made of wood.'] },
+
+{ r:1, t:'mc', big:'zi', src:'① 旗・期・欺・棋 · 字形',
+  zh:'諸葛亮命令士兵把城上的ㄑㄧˊ幟全部藏起來。「ㄑㄧˊ」要寫哪一個字？',
+  en:'Zhuge Liang ordered his soldiers to hide all the qízhì (banners) on the city wall. Which character is qí?',
+  o:['旗','期','棋','奇'],
+  why:['旗幟就是旗子，要用方部的「旗」。藏起旗子，司馬懿就看不出城裡有多少兵。',
+       '旗幟 means banners, so it is 旗. With the banners hidden, Sima Yi could not tell how many soldiers were inside.'] },
+
+{ r:1, t:'mc', big:'zi', src:'① 旗・期・欺・棋 · 字音',
+  zh:'哪一個字的讀音和其他三個「不一樣」？',
+  en:'Which character is read differently from the other three?',
+  o:['欺','旗','期','棋'],
+  why:['欺唸一聲 ㄑㄧ；旗、期、棋都唸二聲 ㄑㄧˊ。',
+       '欺 is first tone, ㄑㄧ. 旗, 期 and 棋 are all second tone, ㄑㄧˊ.'] },
+
+/* ---------- 第二關 ② 幟・識・織 ---------- */
+{ r:2, t:'mc', big:'zy', src:'② 幟・識・織 · 字音',
+  zh:'「旗幟」的「幟」，要怎麼唸？',
+  en:'How is 幟 read in 旗幟 (banners)?',
+  o:['ㄓˋ','ㄓ','ㄕˋ','ㄔˋ'],
+  why:['幟唸四聲 ㄓˋ。不要和「織」（ㄓ）、「識」（ㄕˋ）弄混。',
+       '幟 is fourth tone, ㄓˋ. Don’t mix it up with 織 (ㄓ) or 識 (ㄕˋ).'] },
+
+{ r:2, t:'mc', big:'zi', src:'② 幟・識・織 · 字形',
+  zh:'多讀課外書，可以增加知ㄕˋ。「ㄕˋ」要寫哪一個字？',
+  en:'Reading more books adds to your zhīshì (knowledge). Which character is shì?',
+  o:['識','織','幟','試'],
+  why:['知識、認識要靠說和讀，所以是言部的「識」。',
+       'Knowledge comes from words, so 識 has the speech radical 言.'] },
+
+{ r:2, t:'mc', big:'zi', src:'② 幟・識・織 · 字形',
+  zh:'奶奶用毛線編ㄓ了一條圍巾。「ㄓ」要寫哪一個字？',
+  en:'Grandma biānzhī (knitted) a scarf out of yarn. Which character is zhī?',
+  o:['織','識','幟','之'],
+  why:['用絲線、毛線編成東西，是糸部的「織」：編織、紡織。',
+       'Making things from thread or yarn uses 織, with the silk radical 糸: 編織, 紡織.'] },
+
+/* ---------- 第三關 ③ 崗・綱・剛 ---------- */
+{ r:3, t:'mc', big:'zi', src:'③ 崗・綱・剛 · 字形',
+  zh:'諸葛亮要士兵各自守在ㄍㄤˇ位上，不准隨便走動。「ㄍㄤˇ」要寫哪一個字？',
+  en:'Zhuge Liang told each soldier to stay at his gǎngwèi (post) and not wander about. Which character is gǎng?',
+  o:['崗','綱','剛','港'],
+  why:['崗是山部，守衛站的地方叫崗位、站崗。',
+       '崗 has the mountain radical 山; a guard’s station is a 崗位.'] },
+
+{ r:3, t:'mc', big:'zi', src:'③ 崗・綱・剛 · 字形',
+  zh:'老師先講這一課的大ㄍㄤ，再一段一段解說。「ㄍㄤ」要寫哪一個字？',
+  en:'The teacher first went over the lesson’s dàgāng (outline), then explained it part by part. Which character is gāng?',
+  o:['綱','剛','崗','鋼'],
+  why:['綱是糸部，本來是漁網上的大繩子，一拉整張網就起來，所以重點叫大綱、綱要。',
+       '綱 has the silk radical 糸: it was the main rope of a fishing net, so an outline of the key points is a 大綱.'] },
+
+{ r:3, t:'mc', big:'zi', src:'③ 崗・綱・剛 · 字形',
+  zh:'我ㄍㄤ才寫完功課，就聽到媽媽叫我吃飯。「ㄍㄤ」要寫哪一個字？',
+  en:'I had gāngcái (just) finished my homework when Mom called me for dinner. Which character is gāng?',
+  o:['剛','綱','崗','鋼'],
+  why:['「剛才、剛好」用刀部的「剛」，表示時間很近或正好。',
+       '剛才 (just now) and 剛好 (exactly) use 剛, with the knife radical 刀.'] },
+
+/* ---------- 第四關 ④ 崗 ---------- */
+{ r:4, t:'mc', big:'zy', src:'④ 崗 · 字音',
+  zh:'「站崗」的「崗」，要怎麼唸？',
+  en:'How is 崗 read in 站崗 (to stand guard)?',
+  o:['ㄍㄤˇ','ㄍㄤ','ㄍㄤˋ','ㄍㄤˊ'],
+  why:['守衛站的位置唸三聲 ㄍㄤˇ：崗位、站崗。',
+       'A guard’s post is third tone, ㄍㄤˇ: 崗位, 站崗.'] },
+
+{ r:4, t:'mc', big:'zy', src:'④ 崗 · 字音',
+  zh:'「花崗石」的「崗」，要怎麼唸？',
+  en:'How is 崗 read in 花崗石 (granite)?',
+  o:['ㄍㄤ','ㄍㄤˇ','ㄍㄤˋ','ㄍㄤˊ'],
+  why:['指山丘、石頭唸一聲 ㄍㄤ：山崗、花崗石。',
+       'For hills and rock it is first tone, ㄍㄤ: 山崗, 花崗石.'] },
+
+{ r:4, t:'mc', big:'wd', src:'④ 崗 · 字音',
+  zh:'哪一組的「崗」都唸一聲 ㄍㄤ？',
+  en:'In which pair is 崗 read ㄍㄤ (first tone) both times?',
+  o:['山崗、花崗石','崗位、站崗','山崗、站崗','崗位、花崗石'],
+  why:['山崗、花崗石唸 ㄍㄤ；崗位、站崗唸 ㄍㄤˇ。',
+       '山崗 and 花崗石 are ㄍㄤ; 崗位 and 站崗 are ㄍㄤˇ.'] },
+
+/* ---------- 第五關 ⑤ 姓・性 ---------- */
+{ r:5, t:'mc', big:'zi', src:'⑤ 姓・性 · 字形',
+  zh:'諸葛亮讓士兵扮成百ㄒㄧㄥˋ，打開城門掃街。「ㄒㄧㄥˋ」要寫哪一個字？',
+  en:'Zhuge Liang had his soldiers dress up as bǎixìng (ordinary people), open the gates and sweep the streets. Which character is xìng?',
+  o:['姓','性','興','幸'],
+  why:['百姓就是一般人民，用女部的「姓」，姓和家族、出生有關。',
+       '百姓 means ordinary people. It uses 姓 (女 + 生), which is about family and birth.'] },
+
+{ r:5, t:'mc', big:'zi', src:'⑤ 姓・性 · 字形',
+  zh:'他的個ㄒㄧㄥˋ很溫和，從來不亂發脾氣。「ㄒㄧㄥˋ」要寫哪一個字？',
+  en:'His gèxìng (personality) is gentle — he never loses his temper. Which character is xìng?',
+  o:['性','姓','興','杏'],
+  why:['性是心部，和心裡的特質有關：個性、性情。',
+       '性 has the heart radical 心: it is about one’s nature — 個性, 性情.'] },
+
+{ r:5, t:'tf', src:'⑤ 姓・性 · 字形', ans:false,
+  zh:'「請問您貴性？」這句話的寫法是對的。',
+  en:'Asking someone’s surname, you write 請問您貴性？ — this is correct.',
+  why:['錯。問人家的姓氏要寫「貴姓」，用女部的「姓」；心部的「性」是個性的性。',
+       'False. Asking a surname is 貴姓, with 女. The 性 with 心 means personality.'] },
+
+/* ---------- 第六關 ⑥ 倘・淌・徜・躺・趟 ---------- */
+{ r:6, t:'match', big:'zi', src:'⑥ 倘・淌・徜・躺・趟 · 字形',
+  zh:'右邊都是「尚」。把詞語和正確的字配成一對。',
+  en:'All have 尚 on the right. Match each word to the right character.',
+  pr:[[['＿若','if'],'倘'],[['流＿','to flow'],'淌'],[['＿椅','a reclining chair'],'躺'],[['一＿','one trip'],'趟']],
+  why:['人部倘＝如果；水部淌＝水往下流；身部躺＝身體平放；走部趟＝走一回。',
+       '倘 (person) means if; 淌 (water) means to flow; 躺 (body) means to lie down; 趟 (walk) is one trip.'] },
+
+{ r:6, t:'mc', big:'zi', src:'⑥ 倘・淌・徜・躺・趟 · 字音',
+  zh:'哪一個字「不」唸 ㄊㄤˇ？',
+  en:'Which character is NOT read ㄊㄤˇ?',
+  o:['徜','倘','淌','躺'],
+  why:['徜唸 ㄔㄤˊ（徜徉）；倘、淌、躺都唸 ㄊㄤˇ。',
+       '徜 is read ㄔㄤˊ (徜徉); 倘, 淌 and 躺 are all ㄊㄤˇ.'] },
+
+{ r:6, t:'mc', big:'zy', src:'⑥ 倘・淌・徜・躺・趟 · 字音',
+  zh:'「一趟」的「趟」，要怎麼唸？',
+  en:'How is 趟 read in 一趟 (one trip)?',
+  o:['ㄊㄤˋ','ㄊㄤˇ','ㄔㄤˊ','ㄊㄤ'],
+  why:['趟是走部，走一回就是一趟，唸四聲 ㄊㄤˋ。',
+       '趟 has the walking radical 走 — one trip there and back — and is fourth tone, ㄊㄤˋ.'] },
+
+{ r:6, t:'mc', big:'zi', src:'⑥ 倘・淌・徜・躺・趟 · 字形',
+  zh:'司馬懿心想：ㄊㄤˇ若城裡有埋伏，衝進去就危險了。「ㄊㄤˇ」要寫哪一個字？',
+  en:'Sima Yi thought: tǎngruò (if) there is an ambush inside, charging in would be dangerous. Which character is tǎng?',
+  o:['倘','淌','躺','趟'],
+  why:['倘是人部，倘若、倘使都是「如果」的意思。',
+       '倘 has the person radical 人; 倘若 and 倘使 both mean if.'] },
+
+/* ---------- 第七關 ⑦ 僮・撞・憧・幢 ---------- */
+{ r:7, t:'match', big:'zi', src:'⑦ 僮・撞・憧・幢 · 字形',
+  zh:'右邊都是「童」。把詞語和正確的字配成一對。',
+  en:'All have 童 on the right. Match each word to the right character.',
+  pr:[[['書＿','a page boy'],'僮'],[['碰＿','to bump into'],'撞'],[['＿憬','to long for'],'憧']],
+  why:['人部的僮是小僕人（書僮）；手部的撞是用力碰（碰撞）；心部的憧是心裡嚮往（憧憬）。',
+       '僮 (person) is a young servant; 撞 (hand) is to bump; 憧 (heart) is to long for.'] },
+
+{ r:7, t:'mc', big:'zi', src:'⑦ 僮・撞・憧・幢 · 字形',
+  zh:'諸葛亮坐在城樓上彈琴，身邊站著書ㄊㄨㄥˊ。「ㄊㄨㄥˊ」要寫哪一個字？',
+  en:'Zhuge Liang sat on the city tower playing the zither, with shūtóng (page boys) beside him. Which character is tóng?',
+  o:['僮','撞','憧','銅'],
+  why:['僮是人部，指年紀小的僕人：書僮、僮僕。',
+       '僮 has the person radical 人 and means a young servant: 書僮, 僮僕.'] },
+
+{ r:7, t:'mc', big:'zy', src:'⑦ 僮・撞・憧・幢 · 字音',
+  zh:'「憧憬」的「憧」，要怎麼唸？',
+  en:'How is 憧 read in 憧憬 (to long for)?',
+  o:['ㄔㄨㄥ','ㄊㄨㄥˊ','ㄓㄨㄤˋ','ㄔㄨㄥˊ'],
+  why:['憧是心部，唸一聲 ㄔㄨㄥ。憧憬是對未來的嚮往。',
+       '憧 has the heart radical 心 and is first tone, ㄔㄨㄥ. 憧憬 means to look forward to the future.'] },
+
+{ r:7, t:'mc', big:'zy', src:'⑦ 僮・撞・憧・幢 · 字音',
+  zh:'「幢幢」的「幢」，要怎麼唸？',
+  en:'How is 幢 read in 幢幢 (flickering, swaying)?',
+  o:['ㄔㄨㄤˊ','ㄓㄨㄤˋ','ㄊㄨㄥˊ','ㄔㄨㄥ'],
+  why:['幢幢是影子搖來搖去的樣子，唸 ㄔㄨㄤˊ。',
+       '幢幢 describes swaying shadows and is read ㄔㄨㄤˊ.'] },
+
+/* ---------- 第八關 ⑧ 撤・撒 ---------- */
+{ r:8, t:'mc', big:'zi', src:'⑧ 撤・撒 · 字形',
+  zh:'司馬懿懷疑城裡有埋伏，趕緊下令ㄔㄜˋ退。「ㄔㄜˋ」要寫哪一個字？',
+  en:'Sima Yi suspected an ambush and quickly ordered a chètuì (retreat). Which character is chè?',
+  o:['撤','撒','徹','澈'],
+  why:['撤是手部，把軍隊或東西收回、拿走：撤退、撤換。',
+       '撤 has the hand radical 扌 and means to pull back or take away: 撤退, 撤換.'] },
+
+{ r:8, t:'mc', big:'zy', src:'⑧ 撤・撒 · 字音',
+  zh:'「撒嬌」的「撒」，要怎麼唸？',
+  en:'How is 撒 read in 撒嬌 (to act cute to get one’s way)?',
+  o:['ㄙㄚ','ㄙㄚˇ','ㄙㄚˋ','ㄔㄜˋ'],
+  why:['撒嬌、撒謊唸一聲 ㄙㄚ；把東西散開（撒落、撒了一地）才唸三聲 ㄙㄚˇ。',
+       '撒嬌 and 撒謊 are first tone, ㄙㄚ. Scattering things (撒落) is third tone, ㄙㄚˇ.'] },
+
+{ r:8, t:'mc', big:'zi', src:'⑧ 撤・撒 · 字形',
+  zh:'小狗打翻了碗，飼料ㄙㄚˇ了一地。「ㄙㄚˇ」要寫哪一個字？',
+  en:'The puppy knocked over its bowl and the food was sǎ (scattered) all over the floor. Which character is sǎ?',
+  o:['撒','撤','薩','殺'],
+  why:['撒的右邊是「散」，把東西散開、落下：撒落、撒了一地。撤的右邊是「育」加「攵」，是撤退的撤。',
+       '撒 has 散 (scatter) on the right: 撒落. 撤, with 育 and 攵, is the 撤 of 撤退.'] },
+
+/* ---------- 第九關 ⑨ 諸・緒 ---------- */
+{ r:9, t:'mc', big:'zi', src:'⑨ 諸・緒 · 字形',
+  zh:'「ㄓㄨ葛亮」的「ㄓㄨ」要寫哪一個字？',
+  en:'In the name Zhūgě Liàng, which character is zhū?',
+  o:['諸','緒','豬','珠'],
+  why:['諸葛是複姓，用言部的「諸」。諸也有「各個、眾多」的意思：諸事、諸君。',
+       '諸葛 is a two-character surname written with 諸, which also means all or many: 諸事, 諸君.'] },
+
+{ r:9, t:'mc', big:'zy', src:'⑨ 諸・緒 · 字音',
+  zh:'「情緒」的「緒」，要怎麼唸？',
+  en:'How is 緒 read in 情緒 (mood)?',
+  o:['ㄒㄩˋ','ㄓㄨ','ㄒㄩˇ','ㄕㄨˋ'],
+  why:['緒唸 ㄒㄩˋ。右邊雖然是「者」，但不唸 ㄓㄨ。',
+       '緒 is read ㄒㄩˋ. It has 者 on the right, but it is not read ㄓㄨ.'] },
+
+{ r:9, t:'mc', big:'zi', src:'⑨ 諸・緒 · 字形',
+  zh:'這件事太複雜了，我一點頭ㄒㄩˋ也沒有。「ㄒㄩˋ」要寫哪一個字？',
+  en:'This is so complicated that I have no tóuxù (idea where to start). Which character is xù?',
+  o:['緒','諸','序','續'],
+  why:['緒是糸部，本來是絲線的頭，找到線頭才理得清楚，所以事情的開端叫頭緒。',
+       '緒 has the silk radical 糸: it was the loose end of a thread, so the place to start is 頭緒.'] },
+
+/* ---------- 第十關 ⑩ 丞・承 ---------- */
+{ r:10, t:'mc', big:'zi', src:'⑩ 丞・承 · 字形',
+  zh:'諸葛亮是蜀國的ㄔㄥˊ相，負責處理國家大事。「ㄔㄥˊ」要寫哪一個字？',
+  en:'Zhuge Liang was the chéngxiàng (chancellor) of Shu, in charge of the state’s affairs. Which character is chéng?',
+  o:['丞','承','成','城'],
+  why:['丞相是古代幫皇帝處理國事的最高官員，用一部的「丞」。',
+       '丞相 was the highest official helping the emperor run the state; it is written 丞.'] },
+
+{ r:10, t:'mc', big:'zi', src:'⑩ 丞・承 · 字形',
+  zh:'做錯事要勇敢ㄔㄥˊ認。「ㄔㄥˊ」要寫哪一個字？',
+  en:'When you do something wrong, be brave and chéngrèn (admit) it. Which character is chéng?',
+  o:['承','丞','成','誠'],
+  why:['承是手部，用手接住、擔起：承認、承擔。',
+       '承 belongs to the hand radical: to receive and take on — 承認, 承擔.'] },
+
+{ r:10, t:'tf', src:'⑩ 丞・承 · 字音', ans:true,
+  zh:'「丞」和「承」讀音相同，都唸 ㄔㄥˊ。',
+  en:'丞 and 承 are read the same way: ㄔㄥˊ.',
+  why:['對。兩個字同音，要看字義分：丞相用「丞」，承認、承擔用「承」。',
+       'True. They sound the same, so meaning decides: 丞 in 丞相, 承 in 承認 and 承擔.'] },
+
+/* ---------- 第十一關 綜合挑戰 ---------- */
+{ r:11, t:'mc', big:'wd', src:'綜合 · 找錯字 ②',
+  zh:'下面哪一個詞語有「錯字」？',
+  en:'Which word has a wrong character in it?',
+  o:['旗織','知識','編織','標幟'],
+  why:['旗子是布做的，「旗幟」要用巾部的「幟」；「織」是用線編織。',
+       'Banners are cloth, so 旗幟 needs 幟 with 巾. 織 means to weave.'] },
+
+{ r:11, t:'mc', big:'wd', src:'綜合 · 找錯字 ⑥',
+  zh:'下面哪一個詞語有「錯字」？',
+  en:'Which word has a wrong character in it?',
+  o:['倘淚','倘若','流淌','躺椅'],
+  why:['流眼淚和水有關，「淌淚」要用水部的「淌」。',
+       'Tears are water, so 淌淚 needs 淌 with the water radical.'] },
+
+{ r:11, t:'mc', big:'wd', src:'綜合 · 找錯字 ⑦',
+  zh:'下面哪一個詞語有「錯字」？',
+  en:'Which word has a wrong character in it?',
+  o:['碰僮','書僮','憧憬','頂撞'],
+  why:['用力碰要用手部的「撞」：碰撞、頂撞。「僮」是書僮的僮。',
+       'Bumping uses 撞 with the hand radical: 碰撞, 頂撞. 僮 is the 僮 of 書僮.'] },
+
+{ r:11, t:'mc', big:'wd', src:'綜合 · 找錯字 ⑩',
+  zh:'下面哪一個詞語有「錯字」？',
+  en:'Which word has a wrong character in it?',
+  o:['承相','承認','頭緒','撤退'],
+  why:['丞相要用一部的「丞」；「承」是承認、承擔的承。',
+       '丞相 is written with 丞. 承 is the 承 of 承認 and 承擔.'] },
+
+{ r:11, t:'mc', big:'wd', src:'綜合 · 字音 ①～⑩',
+  zh:'下面哪一組字，讀音「完全相同」？',
+  en:'In which pair are both characters read exactly the same?',
+  o:['丞、承','崗、綱','撤、撒','欺、棋'],
+  why:['丞、承都唸 ㄔㄥˊ。崗（ㄍㄤˇ）和綱（ㄍㄤ）聲調不同；撤 ㄔㄜˋ、撒 ㄙㄚ；欺 ㄑㄧ、棋 ㄑㄧˊ。',
+       '丞 and 承 are both ㄔㄥˊ. 崗 (ㄍㄤˇ) and 綱 (ㄍㄤ) differ in tone; 撤 is ㄔㄜˋ and 撒 ㄙㄚ; 欺 is ㄑㄧ and 棋 ㄑㄧˊ.'] }
+];
+
+var AVATARS = ['🏯', '🎵', '🐎', '🛡️', '⚔️', '🏹', '🐼', '🦊', '🐯', '🐉', '🌙', '⭐️'];
+
+/* 結算時的等級稱號：[最低正確率, emoji, 中文, English]，由高到低 */
+var GRADES = [
+  [100,'🏯','神機妙算','A master strategist'],
+  [80,'🎵','臨危不亂','Calm under pressure'],
+  [60,'🛡️','守住城門','Holding the gate'],
+  [40,'🐎','撤退再練','Fall back and practice'],
+  [0,'📖','回課本再看一次','Back to the textbook']
+];
+
+/* 每種題型的作答秒數 */
+var TIME = { mc: 20, tf: 15, order: 45, match: 45 };
+/* ===== 課程內容結束 · LESSON CONTENT END ===== */
+
+var SHAPES = ['▲', '◆', '●', '■'];
+var KEY = 'ec9';   // localStorage 前綴：同一台平板上不同課的遊戲各記各的
+
+/* 選項可以只寫字串（例如 '寓'），統一整理成 [中文, English] */
+function asPair(x) { return typeof x === 'string' ? [x, ''] : x; }
+QS.forEach(function (q) {
+  if (q.o) q.o = q.o.map(asPair);
+  if (q.it) q.it = q.it.map(asPair);
+  if (q.pr) q.pr = q.pr.map(function (p) { return [asPair(p[0]), asPair(p[1])]; });
+});
+/* 配對題的答案：「蒙＿」配「蔽」就顯示成「蒙蔽」 */
+function joinPair(l, r) { return l.indexOf('＿') >= 0 ? l.replace('＿', r) : l + ' ＋ ' + r; }
+function enSpan(en) { return en ? '<span class="en">' + esc(en) + '</span>' : ''; }
+
+/* ---------------- helpers ---------------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+function shuffle(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function store(key, val) {
+  try {
+    if (val === undefined) { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (e) { /* private mode / blocked storage — the game still works */ }
+  return null;
+}
+
+/* ---------------- sound ---------------- */
+var AC = null;
+function beep(freqs, dur, vol) {
+  if (!S.snd) return;
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    var t = AC.currentTime;
+    freqs.forEach(function (f, i) {
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t + i * dur);
+      g.gain.linearRampToValueAtTime(vol, t + i * dur + .015);
+      g.gain.exponentialRampToValueAtTime(.0001, t + i * dur + dur);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t + i * dur); o.stop(t + i * dur + dur + .02);
+    });
+  } catch (e) { /* no audio available */ }
+}
+var sndRight = function () { beep([660, 880, 1170], .11, .16); };
+var sndWrong = function () { beep([210, 160], .16, .16); };
+var sndTick  = function () { beep([1000], .05, .06); };
+
+/* ---------------- state ---------------- */
+var S = {
+  name: '', av: AVATARS[0], enFirst: false, ba: true, snd: true,
+  sel: 'all', queue: [], i: 0, score: 0, streak: 0, bestStreak: 0,
+  log: [], locked: true, dur: 0, t0: 0, raf: 0, lastSec: 99, view: null
+};
+
+/* ---------------- live room (optional) ----------------
+   有設定 firebase-config.js 而且網址帶 ?room=XXXX 時才會連線。
+   連不上就靜靜退回單機模式，遊戲完全不受影響。 */
+var ROOM = (new URLSearchParams(location.search).get('room') || '')
+             .toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+var ONLINE = false, PID = null, liveTimer = 0;
+
+function playerId(room) {
+  var k = KEY + '.pid.' + room, v = store(k);
+  if (!v) { v = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); store(k, v); }
+  return v;
+}
+
+function roomChip(state) {
+  var el = $('roomchip');
+  if (state === 'off') { el.classList.add('hide'); return; }
+  var icon = { connecting: '🟡', on: '🟢', error: '⚪️' }[state];
+  var text = { connecting: '連線中… connecting', on: '已加入 joined', error: '單機模式 offline' }[state];
+  el.classList.remove('hide');
+  el.innerHTML = '<span>' + icon + ' ' + esc(text) + ' · 房號 <b>' + esc(ROOM) + '</b></span>';
+}
+
+function roomInit() {
+  if (!(window.BTSync && BTSync.ready() && ROOM)) { roomChip('off'); return; }
+  PID = playerId(ROOM);
+  roomChip('connecting');
+  BTSync.join(ROOM).then(function () { ONLINE = true; roomChip('on'); })
+                   .catch(function () { ONLINE = false; roomChip('error'); });
+}
+
+function pushScore(finished) {
+  if (!ONLINE) return Promise.resolve();
+  var right = S.log.filter(function (l) { return l.ok; }).length;
+  return BTSync.save(PID, { n: S.name, a: S.av, s: S.score, c: right,
+                            t: S.queue.length, d: !!finished, u: Date.now() })
+    .catch(function () { ONLINE = false; roomChip('error'); });
+}
+
+function refreshRank() {
+  if (!ONLINE) return;
+  BTSync.list().then(function (rows) {
+    var k = -1;
+    rows.forEach(function (r, i) { if (r.id === PID) k = i; });
+    if (k < 0) return;
+    $('p-rank').classList.remove('hide');
+    $('p-rank').textContent = '第 ' + (k + 1) + ' / ' + rows.length + ' 名';
+  }).catch(function () {});
+}
+
+function renderLive(rows) {
+  $('d-liveblock').classList.remove('hide');
+  $('d-live').innerHTML = rows.length ? rows.slice(0, 12).map(function (r, k) {
+    return '<div class="lbi' + (r.id === PID ? ' me' : '') + '"><span class="rk">' + (k + 1) + '</span>' +
+      '<span class="nm">' + esc(r.a + ' ' + r.n) + (r.d ? ' ✓' : '') + '</span>' +
+      '<span class="sc">' + r.s + '</span></div>';
+  }).join('') : '<p class="en">還沒有其他人完成 Nobody else has finished yet.</p>';
+}
+
+function startLiveBoard() {
+  if (!ONLINE) return;
+  var tick = function () { BTSync.list().then(renderLive).catch(function () {}); };
+  tick();
+  liveTimer = setInterval(tick, 5000);
+}
+function stopLiveBoard() { if (liveTimer) { clearInterval(liveTimer); liveTimer = 0; } }
+
+/* ---------------- home ---------------- */
+function buildAvatars() {
+  var box = $('avatars');
+  box.innerHTML = '';
+  AVATARS.forEach(function (a) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'av'; b.textContent = a;
+    b.setAttribute('aria-pressed', a === S.av ? 'true' : 'false');
+    b.setAttribute('aria-label', '頭像 ' + a);
+    b.onclick = function () {
+      S.av = a; savePrefs();
+      [].forEach.call(box.children, function (c) { c.setAttribute('aria-pressed', c.textContent === a ? 'true' : 'false'); });
+    };
+    box.appendChild(b);
+  });
+}
+
+/* 關卡序號：二十關以內用國字（十一、十二……），超過就直接用數字 */
+function cnRound(id) {
+  var cn = '一二三四五六七八九十';
+  var t = id <= 10 ? cn[id - 1] : id < 20 ? '十' + cn[id - 11] : id;
+  return '第' + (t || id) + '關';
+}
+
+function roundBtn(sel, no, zh, en, count, primary) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'rd' + (primary ? ' all' : '');
+  b.innerHTML = '<span class="no">' + esc(no) + '</span>' +
+    '<span class="tx"><b>' + esc(zh) + '</b><span class="en">' + esc(en) + '</span></span>' +
+    '<span class="ct">' + count + ' 題</span>';
+  b.onclick = function () { startRound(sel); };
+  return b;
+}
+
+function buildRounds() {
+  var box = $('rounds');
+  box.innerHTML = '';
+  var param = new URLSearchParams(location.search).get('round');
+  var pre = null;
+  ROUNDS.forEach(function (r) { if (String(r.id) === param) pre = r; });
+
+  if (pre) {
+    box.appendChild(roundBtn(pre.id, pre.emoji, '開始：' + cnRound(pre.id) + ' ' + pre.zh,
+      'Start round ' + pre.id + ' · ' + pre.en, QS.filter(function (q) { return q.r === pre.id; }).length, true));
+  }
+  box.appendChild(roundBtn('all', AVATARS[0], '全部 ' + QS.length + ' 題', 'The whole lesson', QS.length, !pre));
+  ROUNDS.forEach(function (r) {
+    if (pre && pre.id === r.id) return;
+    box.appendChild(roundBtn(r.id, r.emoji, cnRound(r.id) + ' ' + r.zh, r.en,
+      QS.filter(function (q) { return q.r === r.id; }).length, false));
+  });
+  box.appendChild(roundBtn('quick', '⚡️', '快速挑戰 10 題', 'Quick 10 · random questions', 10, false));
+}
+
+function savePrefs() {
+  store(KEY + '.prefs', { name: $('nick').value.trim(), av: S.av, enFirst: S.enFirst, ba: S.ba, snd: S.snd });
+}
+function loadPrefs() {
+  var p = store(KEY + '.prefs');
+  if (!p) return;
+  if (p.name) $('nick').value = p.name;
+  if (p.av && AVATARS.indexOf(p.av) >= 0) S.av = p.av;
+  S.enFirst = !!p.enFirst; S.ba = p.ba !== false; S.snd = p.snd !== false;
+}
+function applyPrefs() {
+  document.body.classList.toggle('en-first', S.enFirst);
+  $('tg-lang').setAttribute('aria-pressed', S.enFirst ? 'true' : 'false');
+  $('tg-ba').setAttribute('aria-pressed', S.ba ? 'true' : 'false');
+  $('tg-snd').setAttribute('aria-pressed', S.snd ? 'true' : 'false');
+  // the same two switches stay reachable while playing
+  $('mini-lang').setAttribute('aria-pressed', S.enFirst ? 'true' : 'false');
+  $('mini-snd').setAttribute('aria-pressed', S.snd ? 'true' : 'false');
+  $('mini-snd').textContent = S.snd ? '🔊' : '🔇';
+}
+
+function show(id) {
+  ['s-home', 's-play', 's-done'].forEach(function (s) { $(s).classList.toggle('on', s === id); });
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- round flow ---------------- */
+function startRound(sel) {
+  S.name = ($('nick').value || '').trim().slice(0, 14) || '玩家 Player';
+  savePrefs();
+  S.sel = sel;
+  if (sel === 'all') S.queue = QS.slice();
+  else if (sel === 'quick') {
+    var idx = shuffle(QS.map(function (_, i) { return i; })).slice(0, 10).sort(function (a, b) { return a - b; });
+    S.queue = idx.map(function (i) { return QS[i]; });
+  } else S.queue = QS.filter(function (q) { return q.r === sel; });
+  S.i = 0; S.score = 0; S.streak = 0; S.bestStreak = 0; S.log = [];
+  $('p-who').textContent = S.av + ' ' + S.name;
+  $('p-rank').classList.add('hide');
+  stopLiveBoard();
+  show('s-play');
+  pushScore(false);
+  renderQ();
+}
+
+function stopTimer() { S.locked = true; if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; }
+
+function startTimer(sec) {
+  S.dur = sec * 1000; S.t0 = performance.now(); S.locked = false; S.lastSec = 99;
+  $('p-tbar').classList.remove('warn');
+  tick();
+}
+function tick() {
+  var left = Math.max(0, S.dur - (performance.now() - S.t0));
+  var frac = left / S.dur;
+  $('p-tbar').querySelector('i').style.width = (frac * 100) + '%';
+  var sec = Math.ceil(left / 1000);
+  if (sec !== S.lastSec) {
+    $('p-tnum').textContent = sec;
+    if (sec <= 5 && sec > 0) { $('p-tbar').classList.add('warn'); sndTick(); }
+    S.lastSec = sec;
+  }
+  if (left <= 0) { stopTimer(); finishQ(null, true); return; }
+  S.raf = requestAnimationFrame(tick);
+}
+function timeFrac() { return Math.max(0, Math.min(1, (S.dur - (performance.now() - S.t0)) / S.dur)); }
+
+/* ---------------- render one question ---------------- */
+function renderQ() {
+  var q = S.queue[S.i];
+  var rd = ROUNDS[q.r - 1];
+  $('p-count').textContent = (S.i + 1) + ' / ' + S.queue.length;
+  $('p-score').textContent = S.score;
+  $('p-track').style.width = (S.i / S.queue.length * 100) + '%';
+  $('q-tag').innerHTML = rd.emoji + ' ' + esc(rd.zh) + ' · ' + esc(rd.en) + ' · ' + esc(q.src);
+  $('q-zh').textContent = q.zh;
+  $('q-en').textContent = q.en;
+  $('q-ba').textContent = q.ba ? '💬 ' + q.ba : '';
+  $('q-ba').classList.toggle('hide', !(q.ba && S.ba));
+  $('q-fb').innerHTML = '';
+  $('q-next').classList.add('hide');
+
+  var body = $('q-body');
+  body.innerHTML = '';
+  if (q.t === 'mc') renderMC(q, body);
+  else if (q.t === 'tf') renderTF(q, body);
+  else if (q.t === 'order') renderOrder(q, body);
+  else if (q.t === 'match') renderMatch(q, body);
+
+  window.scrollTo(0, 0);
+  startTimer(TIME[q.t]);
+}
+
+function tileEl(k, zh, en, onTap, big) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'tile k' + k;
+  var cls = big === 'zy' ? ' zy' : big === 'wd' ? ' wd' : '';
+  b.innerHTML = '<span class="sh" aria-hidden="true">' + SHAPES[k] + '</span>' +
+    '<span class="tx"><span class="zh' + cls + '">' + esc(zh) + '</span>' + enSpan(en) + '</span>';
+  b.onclick = onTap;
+  return b;
+}
+
+function renderMC(q, body) {
+  var order = shuffle(q.o.map(function (_, i) { return i; }));
+  S.view = { kind: 'mc', order: order };
+  var grid = document.createElement('div');
+  grid.className = 'tiles' + (q.big ? ' glyph' : '');
+  order.forEach(function (oi, k) {
+    grid.appendChild(tileEl(k, q.o[oi][0], q.o[oi][1], function () {
+      if (S.locked) return;
+      finishQ({ pick: k }, false);
+    }, q.big));
+  });
+  body.appendChild(grid);
+}
+
+function renderTF(q, body) {
+  S.view = { kind: 'tf' };
+  var grid = document.createElement('div');
+  grid.className = 'tiles two';
+  [[true, '對', 'True', 3], [false, '錯', 'False', 0]].forEach(function (opt) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile k' + opt[3];
+    b.innerHTML = '<span class="sh" aria-hidden="true">' + (opt[0] ? '✓' : '✗') + '</span>' +
+      '<span class="tx"><span class="zh">' + opt[1] + '</span><span class="en">' + opt[2] + '</span></span>';
+    b.onclick = function () { if (!S.locked) finishQ({ pick: opt[0] }, false); };
+    grid.appendChild(b);
+  });
+  body.appendChild(grid);
+}
+
+function renderOrder(q, body) {
+  S.view = { kind: 'order', shown: shuffle(q.it.map(function (_, i) { return i; })), picked: [] };
+  var help = document.createElement('p');
+  help.className = 'helper';
+  help.innerHTML = '照順序點選（1 → ' + q.it.length + '）<span class="en">Tap them in order, 1 to ' + q.it.length + '. Tap again to undo.</span>';
+  body.appendChild(help);
+  var list = document.createElement('div');
+  list.className = 'steps'; list.id = 'orderList';
+  body.appendChild(list);
+  var sub = document.createElement('button');
+  sub.type = 'button'; sub.className = 'btn wide submit'; sub.id = 'orderSubmit'; sub.disabled = true;
+  sub.style.opacity = '.45';
+  sub.textContent = '送出 Submit';
+  sub.onclick = function () { if (!S.locked && S.view.picked.length === q.it.length) finishQ({ order: S.view.picked.slice() }, false); };
+  body.appendChild(sub);
+  paintOrder(q);
+}
+
+function paintOrder(q) {
+  var list = $('orderList'), v = S.view;
+  list.innerHTML = '';
+  v.shown.forEach(function (ii) {
+    var pos = v.picked.indexOf(ii);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'step';
+    b.setAttribute('aria-pressed', pos >= 0 ? 'true' : 'false');
+    b.innerHTML = '<span class="nu">' + (pos >= 0 ? (pos + 1) : '·') + '</span>' +
+      '<span class="tx"><span class="zh">' + esc(q.it[ii][0]) + '</span>' + enSpan(q.it[ii][1]) + '</span>';
+    b.onclick = function () {
+      if (S.locked) return;
+      if (pos >= 0) v.picked.splice(pos, 1);
+      else v.picked.push(ii);
+      paintOrder(q);
+    };
+    list.appendChild(b);
+  });
+  var sub = $('orderSubmit');
+  var ready = v.picked.length === q.it.length;
+  sub.disabled = !ready; sub.style.opacity = ready ? '1' : '.45';
+}
+
+function renderMatch(q, body) {
+  S.view = { kind: 'match', right: shuffle(q.pr.map(function (_, i) { return i; })), pairs: {}, sel: null };
+  var help = document.createElement('p');
+  help.className = 'helper';
+  help.innerHTML = '先點左邊，再點右邊，把兩樣配成一對。<span class="en">Tap one on the left, then its partner on the right.</span>';
+  body.appendChild(help);
+  var grid = document.createElement('div');
+  grid.className = 'pairs' + (q.big ? ' glyph' : ''); grid.id = 'matchGrid';
+  body.appendChild(grid);
+  var sub = document.createElement('button');
+  sub.type = 'button'; sub.className = 'btn wide submit'; sub.id = 'matchSubmit'; sub.disabled = true;
+  sub.style.opacity = '.45';
+  sub.textContent = '送出 Submit';
+  sub.onclick = function () {
+    if (!S.locked && Object.keys(S.view.pairs).length === q.pr.length) finishQ({ pairs: S.view.pairs }, false);
+  };
+  body.appendChild(sub);
+  paintMatch(q);
+}
+
+function paintMatch(q) {
+  var v = S.view, grid = $('matchGrid');
+  grid.innerHTML = '';
+  var L = document.createElement('div'), R = document.createElement('div');
+  L.className = 'col'; R.className = 'col';
+  L.innerHTML = q.big ? '<h3>詞語 Word</h3>' : '<h3>左 Left</h3>';
+  R.innerHTML = q.big ? '<h3>字 Character</h3>' : '<h3>右 Right</h3>';
+  function card(txt, cls, onTap, pressed) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pc ' + cls;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="tx"><span class="zh">' +
+      esc(txt[0]) + '</span>' + enSpan(txt[1]) + '</span>';
+    b.onclick = onTap;
+    return b;
+  }
+  // colour index for a pair, by the order pairs were made
+  var made = Object.keys(v.pairs);
+  function colourOf(li) { var k = made.indexOf(String(li)); return k >= 0 ? ' p' + (k % 4) : ''; }
+  q.pr.forEach(function (p, li) {
+    L.appendChild(card(p[0], 'l' + colourOf(li), function () {
+      if (S.locked) return;
+      if (v.pairs[li] !== undefined) { delete v.pairs[li]; v.sel = null; }
+      else v.sel = (v.sel === li ? null : li);
+      paintMatch(q);
+    }, v.sel === li));
+  });
+  v.right.forEach(function (ri) {
+    var ownerL = null;
+    Object.keys(v.pairs).forEach(function (k) { if (v.pairs[k] === ri) ownerL = Number(k); });
+    R.appendChild(card(q.pr[ri][1], 'r' + (ownerL !== null ? colourOf(ownerL) : ''), function () {
+      if (S.locked) return;
+      if (ownerL !== null) { delete v.pairs[ownerL]; paintMatch(q); return; }
+      if (v.sel === null) return;
+      v.pairs[v.sel] = ri; v.sel = null;
+      paintMatch(q);
+    }, false));
+  });
+  grid.appendChild(L); grid.appendChild(R);
+  var sub = $('matchSubmit');
+  var ready = Object.keys(v.pairs).length === q.pr.length;
+  sub.disabled = !ready; sub.style.opacity = ready ? '1' : '.45';
+}
+
+/* ---------------- grade one question ---------------- */
+function markTiles(correctIdx, pickIdx) {
+  var grid = $('q-body').querySelector('.tiles');
+  if (!grid) return;
+  grid.classList.add('locked');
+  [].forEach.call(grid.children, function (c, k) {
+    c.disabled = true;
+    if (k === correctIdx) c.classList.add('right');
+    if (k === pickIdx) c.classList.add('pick');
+  });
+}
+
+function finishQ(payload, timedOut) {
+  if (S.locked && !timedOut) return;
+  var frac = timedOut ? 0 : timeFrac();
+  stopTimer();
+  var q = S.queue[S.i], v = S.view, ok = false, your = '（沒作答 no answer）', right = '';
+
+  if (q.t === 'mc') {
+    right = q.o[0][0] + (q.o[0][1] ? ' · ' + q.o[0][1] : '');
+    var ck = v.order.indexOf(0);
+    if (payload) { your = q.o[v.order[payload.pick]][0]; ok = payload.pick === ck; }
+    markTiles(ck, payload ? payload.pick : -1);
+
+  } else if (q.t === 'tf') {
+    right = q.ans ? '對 True' : '錯 False';
+    if (payload) { your = payload.pick ? '對 True' : '錯 False'; ok = payload.pick === q.ans; }
+    markTiles(q.ans ? 0 : 1, payload ? (payload.pick ? 0 : 1) : -1);
+
+  } else if (q.t === 'order') {
+    right = q.it.map(function (x) { return x[0]; }).join(' → ');
+    var pk = payload ? payload.order : v.picked;
+    ok = pk.length === q.it.length && pk.every(function (x, i) { return x === i; });
+    your = pk.length ? pk.map(function (ii) { return q.it[ii][0]; }).join(' → ') : your;
+    S.locked = true;
+    var list = $('orderList');
+    if (list) [].forEach.call(list.children, function (c, k) {
+      var ii = v.shown[k];
+      c.disabled = true;
+      c.classList.add(pk.indexOf(ii) === ii ? 'ok' : 'no');
+      c.querySelector('.nu').textContent = ii + 1;
+    });
+    var os = $('orderSubmit'); if (os) os.classList.add('hide');
+
+  } else if (q.t === 'match') {
+    right = q.pr.map(function (p) { return joinPair(p[0][0], p[1][0]); }).join('、');
+    var pr = payload ? payload.pairs : v.pairs;
+    var keys = Object.keys(pr);
+    ok = keys.length === q.pr.length && keys.every(function (k) { return pr[k] === Number(k); });
+    your = keys.length ? keys.map(function (k) { return joinPair(q.pr[k][0][0], q.pr[pr[k]][1][0]); }).join('、') : your;
+    S.locked = true;
+    var grid = $('matchGrid');
+    if (grid) [].forEach.call(grid.querySelectorAll('.pc'), function (c) { c.disabled = true; });
+    // colour left cards by whether their pairing was right
+    var lcards = grid ? grid.querySelectorAll('.col:first-child .pc') : [];
+    [].forEach.call(lcards, function (c, li) { c.classList.add(pr[li] === li ? 'ok' : 'no'); });
+    var ms = $('matchSubmit'); if (ms) ms.classList.add('hide');
+  }
+
+  var pts = 0, bonus = 0;
+  if (ok) {
+    pts = Math.round(1000 * (0.6 + 0.4 * frac));
+    S.streak++;
+    S.bestStreak = Math.max(S.bestStreak, S.streak);
+    bonus = Math.min(S.streak - 1, 5) * 100;
+    sndRight();
+  } else { S.streak = 0; sndWrong(); }
+  S.score += pts + bonus;
+  $('p-score').textContent = S.score;
+
+  S.log.push({ q: q, ok: ok, pts: pts + bonus, your: your, right: right, timedOut: timedOut && !payload });
+
+  var fb = document.createElement('div');
+  fb.className = 'fb ' + (ok ? 'good' : 'bad');
+  fb.innerHTML =
+    '<div class="fbtop"><span class="fbmark" aria-hidden="true">' + (ok ? '🎉' : '💧') + '</span>' +
+    '<span class="fbver">' + (ok ? '答對了！Correct!' : (timedOut && !payload ? '時間到 Time’s up' : '再想想 Not quite')) + '</span>' +
+    '<span class="fbpts">' + (pts + bonus > 0 ? '+' + (pts + bonus) : '+0') + '</span></div>' +
+    (bonus ? '<div class="srcref">🔥 連勝 ' + S.streak + ' 題，加 ' + bonus + ' 分 · streak bonus</div>' : '') +
+    '<div class="fbans"><b>正確答案 Answer：' + esc(right) + '</b>' +
+      (ok ? '' : '<div class="en">你的答案 Your answer：' + esc(your) + '</div>') + '</div>' +
+    '<div class="fbwhy">' + esc(q.why[0]) + '<span class="en">' + esc(q.why[1]) + '</span></div>' +
+    '<div class="srcref">📖 ' + esc(q.src) + '</div>';
+  $('q-fb').appendChild(fb);
+  $('q-next').classList.remove('hide');
+  $('btn-next').textContent = (S.i + 1 >= S.queue.length) ? '看成績 See my score →' : '下一題 Next →';
+  $('p-track').style.width = ((S.i + 1) / S.queue.length * 100) + '%';
+  $('btn-next').focus({ preventScroll: true });
+  pushScore(false).then(refreshRank);
+}
+
+function nextQ() {
+  S.i++;
+  if (S.i >= S.queue.length) done();
+  else renderQ();
+}
+
+/* ---------------- results ---------------- */
+function done() {
+  var total = S.log.length;
+  var right = S.log.filter(function (l) { return l.ok; }).length;
+  var pct = total ? Math.round(right / total * 100) : 0;
+  var rd = (S.sel === 'all') ? { zh: '全部題目', en: 'The whole lesson' }
+        : (S.sel === 'quick') ? { zh: '快速挑戰', en: 'Quick challenge' }
+        : ROUNDS[S.sel - 1];
+  var g = GRADES.filter(function (x) { return pct >= x[0]; })[0];
+  $('d-emoji').textContent = g[1];
+  $('d-round').textContent = rd.zh + ' · ' + rd.en;
+  $('d-score').textContent = S.score;
+  $('d-rank').innerHTML = esc(g[2]) + '<span class="sub">' + esc(g[3]) + '</span>';
+
+  $('d-stats').innerHTML =
+    stat(right + ' / ' + total, '答對題數 Correct') +
+    stat(pct + '%', '正確率 Accuracy') +
+    stat(S.bestStreak, '最長連勝 Best streak') +
+    stat(S.score, '總分 Score');
+
+  // per-round bars
+  var bars = '';
+  ROUNDS.forEach(function (r) {
+    var items = S.log.filter(function (l) { return l.q.r === r.id; });
+    if (!items.length) return;
+    var okn = items.filter(function (l) { return l.ok; }).length;
+    bars += '<div class="rb"><span class="nm">' + r.emoji + ' ' + esc(r.zh) + '</span>' +
+      '<span class="ln"><i style="width:' + (okn / items.length * 100) + '%"></i></span>' +
+      '<span class="vl">' + okn + '/' + items.length + '</span></div>';
+  });
+  $('d-rbars').innerHTML = bars;
+
+  // review — wrong answers first
+  var sorted = S.log.slice().sort(function (a, b) { return (a.ok ? 1 : 0) - (b.ok ? 1 : 0); });
+  $('d-review').innerHTML = sorted.map(function (l) {
+    return '<div class="rv' + (l.ok ? ' ok' : '') + '">' +
+      '<div class="q">' + (l.ok ? '✓' : '✗') + ' ' + esc(l.q.zh) + '<span class="en">' + esc(l.q.en) + '</span></div>' +
+      '<div class="aa"><span class="right">✔ ' + esc(l.right) + '</span>' +
+      (l.ok ? '' : '<br><span class="yours">✘ ' + esc(l.your) + '</span>') + '</div>' +
+      '<div class="aa en">' + esc(l.q.why[0]) + '<br>' + esc(l.q.why[1]) + '</div></div>';
+  }).join('');
+
+  // leaderboard on this tablet
+  var ts = Date.now();
+  var board = store(KEY + '.scores') || [];
+  board.push({ n: S.name, a: S.av, s: S.score, r: right, t: total, ts: ts });
+  board.sort(function (x, y) { return y.s - x.s; });
+  board = board.slice(0, 20);
+  store(KEY + '.scores', board);
+  $('d-lb').innerHTML = board.slice(0, 8).map(function (b, k) {
+    return '<div class="lbi' + (b.ts === ts ? ' me' : '') + '"><span class="rk">' + (k + 1) + '</span>' +
+      '<span class="nm">' + esc(b.a + ' ' + b.n) + '</span>' +
+      '<span class="sc">' + b.s + '</span></div>';
+  }).join('') || '<p class="en">還沒有紀錄 No scores yet.</p>';
+
+  $('d-liveblock').classList.add('hide');
+  pushScore(true).then(startLiveBoard);
+
+  show('s-done');
+  beep(pct >= 60 ? [660, 880, 1320] : [520, 440], .14, .15);
+}
+function stat(v, label) {
+  return '<div class="stat"><b>' + esc(v) + '</b><span>' + esc(label) + '</span></div>';
+}
+
+/* ---------------- wiring ---------------- */
+$('btn-next').onclick = nextQ;
+$('btn-again').onclick = function () { startRound(S.sel); };
+$('btn-home').onclick = function () { stopLiveBoard(); show('s-home'); };
+function toggleLang() { S.enFirst = !S.enFirst; applyPrefs(); savePrefs(); }
+function toggleSnd() { S.snd = !S.snd; applyPrefs(); savePrefs(); if (S.snd) sndTick(); }
+$('tg-lang').onclick = toggleLang;
+$('mini-lang').onclick = toggleLang;
+$('tg-snd').onclick = toggleSnd;
+$('mini-snd').onclick = toggleSnd;
+$('tg-ba').onclick = function () {
+  S.ba = !S.ba; applyPrefs(); savePrefs();
+  var q = S.queue[S.i];
+  if (q) $('q-ba').classList.toggle('hide', !(q.ba && S.ba));
+};
+
+document.addEventListener('keydown', function (e) {
+  if (!$('s-play').classList.contains('on')) return;
+  if (!$('q-next').classList.contains('hide') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nextQ(); return; }
+  if (S.locked) return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 4) {
+    var grid = $('q-body').querySelector('.tiles');
+    if (grid && grid.children[n - 1]) { e.preventDefault(); grid.children[n - 1].click(); }
+  }
+});
+
+if (!QS.some(function (q) { return q.ba; })) $('tg-ba').classList.add('hide');
+loadPrefs();
+applyPrefs();
+buildAvatars();
+buildRounds();
+roomInit();
+</script>
+</body>
+</html>
