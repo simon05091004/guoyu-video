@@ -34,6 +34,12 @@
 僮撞憧幢、撤撒、諸緒、丞承），第十一關綜合找錯字。內容來源是 [`empty-city/lesson.json`](empty-city/lesson.json)，
 說明見 [`empty-city/README.md`](empty-city/README.md)。
 
+## 第十課〈耶誕節〉字音字形搶答
+
+[`christmas/`](christmas/) 是六上第十課的字音字形教材：抄寫簡報＋搶答遊戲，做法同第八、九課。
+31 題、八關：第一到第七關是七組字（耶邪、郊效、祥詳洋徉烊、劈壁臂璧、辯辨辮辦瓣、貧貪、稍梢俏消銷），
+第八關綜合找錯字。內容來源是 [`christmas/lesson.json`](christmas/lesson.json)，說明見 [`christmas/README.md`](christmas/README.md)。
+
 ## 課次注意事項
 
 - 六上（第十一冊）12 課。**115 學年度第十二課由〈祕密花園〉換成〈橘子〉**，其餘與 114 學年度相同。
